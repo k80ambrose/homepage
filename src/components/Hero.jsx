@@ -13,8 +13,7 @@ export default function Hero() {
     <section className="hero">
       <h1>Kate<br />Ambrose</h1>
       <p className="hero-tagline">
-        Developer &amp; researcher.<br />
-        Building for government. Based in New York.
+        Developer building for government, based in New York.
       </p>
 
       <div className={`scroll-hint${faded ? ' scroll-hint--faded' : ''}`} aria-hidden="true">

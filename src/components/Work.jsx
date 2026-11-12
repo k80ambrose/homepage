@@ -1,4 +1,12 @@
+import { caseStudies } from '../caseStudies'
+
 const projects = [
+  ...caseStudies.map((c) => ({
+    title: c.title,
+    description: c.summary,
+    href: `#case-study/${c.slug}`,
+    year: c.year,
+  })),
   {
     title: 'The Choreography of Choice: Browsing Netflix as a Cultural Exercise',
     description: 'A user study examining how recommendation algorithms shape personal taste — and how our choices quietly shape them back.',

@@ -1,12 +1,21 @@
 import { useEffect, useState } from 'react'
 import BlobCanvas from './components/BlobCanvas'
 import Hero from './components/Hero'
+import About from './components/About'
 import Work from './components/Work'
 import Connect from './components/Connect'
 import CreativeCoding from './components/CreativeCoding'
 import Photography from './components/Photography'
+import CaseStudy from './components/CaseStudy'
+import { caseStudies } from './caseStudies'
+
+function getCaseStudyFromHash() {
+  const match = window.location.hash.match(/^#case-study\/(.+)$/)
+  return match ? caseStudies.find((c) => c.slug === match[1]) : undefined
+}
 
 function getPageFromHash() {
+  if (getCaseStudyFromHash()) return 'caseStudy'
   // Temporarily hidden — restore this line to bring back the Creative Coding section
   // if (window.location.hash === '#creative-coding') return 'creativeCoding'
   if (window.location.hash === '#photography') return 'photography'
@@ -20,12 +29,20 @@ function getPageFromHash() {
 
 export default function App() {
   const [page, setPage] = useState(getPageFromHash)
+  const [hash, setHash] = useState(window.location.hash)
 
   useEffect(() => {
-    const onHashChange = () => setPage(getPageFromHash())
+    const onHashChange = () => {
+      setPage(getPageFromHash())
+      setHash(window.location.hash)
+    }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
+
+  useEffect(() => {
+    if (page === 'caseStudy') window.scrollTo(0, 0)
+  }, [page, hash])
 
   useEffect(() => {
     if (
@@ -50,11 +67,14 @@ export default function App() {
     <>
       <BlobCanvas />
       <main>
-        {page === 'creativeCoding' ? (
+        {page === 'caseStudy' ? (
+          <CaseStudy study={getCaseStudyFromHash()} />
+        ) : page === 'creativeCoding' ? (
           <CreativeCoding />
         ) : (
           <>
             <Hero />
+            <About />
             <Work />
             {(page === 'photography' ||
               page === 'portraits' ||
