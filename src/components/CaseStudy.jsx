@@ -1,3 +1,9 @@
+import ContractRiskMockup from '../mockups/contractRisk/ContractRiskMockup'
+
+const mockups = {
+  'contract-risk': ContractRiskMockup,
+}
+
 const images = Object.fromEntries(
   Object.entries(
     import.meta.glob('../../case-studies/*/*.{jpg,jpeg,png,webp,gif,JPG,JPEG,PNG}', {
@@ -28,6 +34,7 @@ export default function CaseStudy({ study }) {
 
       {study.sections.map((s) => {
         const src = s.image && images[`${study.slug}/${s.image.file}`]
+        const Mockup = s.mockup && mockups[s.mockup]
 
         return (
           <section key={s.heading} className="case-study-section">
@@ -46,6 +53,11 @@ export default function CaseStudy({ study }) {
                 </figure>
               )}
             </div>
+            {Mockup && (
+              <div className="case-study-mockup">
+                <Mockup />
+              </div>
+            )}
           </section>
         )
       })}

@@ -7,7 +7,8 @@
 // {
 //   slug, title, year, summary,
 //   meta:     [{ label, value }]            — the at-a-glance facts row
-//   sections: [{ heading, body: [paragraph, …], list?: [item, …], image?: { file, caption } }]
+//   sections: [{ heading, body: [paragraph, …], list?: [item, …], image?: { file, caption }, mockup?: key }]
+//   mockup keys map to interactive components in CaseStudy.jsx (e.g. 'contract-risk').
 // }
 //
 // Suggested sections: The problem → The original build → Challenges → Improvements → Outcome → Reflections.
@@ -15,10 +16,11 @@
 
 export const caseStudies = [
   {
-    slug: 'gds-prime',
-    title: 'GDS PRIME',
+    // Placeholder name: the real tool name stays out until it's cleared for the portfolio.
+    slug: 'contract-risk',
+    title: 'Project Codename',
     year: '2025',
-    summary: 'An internal Booz Allen tool that brings contracting data into one place. I was the lead developer.',
+    summary: 'An internal Booz Allen tool for analyzing contract risk, built to bring contracting data into one place. I was the lead developer.',
     meta: [
       { label: 'Role', value: 'Lead developer' },
       { label: 'Organization', value: 'Booz Allen Hamilton' },
@@ -40,6 +42,14 @@ export const caseStudies = [
           'We built it as a React app on Vite, with Microsoft Dataverse as the backend.',
           'TODO — What did the first version look like and let people do?',
         ],
+      },
+      {
+        heading: 'The main screens',
+        body: [
+          'A rebuild of the main screens with invented data. Every contract, ID, agency and number below is fake; the real tool and its data are internal.',
+          'TODO — Walk through how people moved from the portfolio view to a single contract.',
+        ],
+        mockup: 'contract-risk',
       },
       {
         heading: 'Challenges',
