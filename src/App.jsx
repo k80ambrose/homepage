@@ -75,8 +75,8 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <About />
             <Work />
+            <About />
             {(page === 'photography' ||
               page === 'portraits' ||
               page === 'streetPhotography' ||
