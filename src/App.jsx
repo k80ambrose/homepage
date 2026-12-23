@@ -3,7 +3,8 @@ import BlobCanvas from './components/BlobCanvas'
 import Hero from './components/Hero'
 import About from './components/About'
 import Work from './components/Work'
-import Connect from './components/Connect'
+// Temporarily hidden — restore this import and <Connect /> below to bring back the Let's Talk section
+// import Connect from './components/Connect'
 import CreativeCoding from './components/CreativeCoding'
 import Photography from './components/Photography'
 import CaseStudy from './components/CaseStudy'
@@ -90,7 +91,7 @@ export default function App() {
                 showTextures={page === 'textures'}
               />
             )}
-            <Connect />
+            {/* <Connect /> */}
           </>
         )}
       </main>

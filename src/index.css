@@ -133,13 +133,16 @@ a:hover {
 
 .about-photo {
   flex: none;
-  width: clamp(140px, 22vw, 240px);
-  aspect-ratio: 4 / 5;
+  width: clamp(200px, 30vw, 340px);
   border: 1px solid var(--border);
   background: rgba(240, 240, 238, 0.04);
-  overflow: hidden;
+}
+
+/* placeholder shown until a photo is added to /about */
+.about-photo span {
   display: grid;
   place-items: center;
+  aspect-ratio: 4 / 5;
   color: var(--muted);
   font-size: 0.75rem;
   letter-spacing: 0.2em;
@@ -147,9 +150,9 @@ a:hover {
 }
 
 .about-photo img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .about-bio {
